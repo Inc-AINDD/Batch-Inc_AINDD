@@ -1,6 +1,6 @@
 # Introduction
 
-AINDD is a solution to Approximate Inclusion Dependency discovery. Given several tables, AINDD efficiently finds all AINDs under a specific violation threshold. In this project, we provide a batch discovery method and an incremental update method for maintaining AINDs under dynamic data updates.
+AINDD is a solution to Approximate Inclusion Dependency discovery. Given several tables, AINDD efficiently finds all unary AINDs under a specific violation threshold. In this project, we provide a batch discovery method and an incremental update method for maintaining AINDs under dynamic data updates.
 
 
 
@@ -24,7 +24,7 @@ When you run AINDD on the Metanome platform, you need to set:
 
 - `MAX_MEMORY_USAGE_PERCENTAGE_UP` The upper bound of utilization required for memory management, which we recommend setting to 80 (in %), as we set in our experiments.
 - `MAX_MEMORY_USAGE_PERCENTAGE_LOW` The low bound of utilization required for memory management, which we recommend setting to 60 (in %).
-- `NUM_BUCKETS_PER_COLUMN` number of partitions.To facilitate the verification of the results of Exp-4, AINDD provides settings for the number of partitions and filter size that can be specified.
+- `NUM_BUCKETS_PER_COLUMN` number of partitions. To facilitate the verification of the results of Exp-4, AINDD provides settings for the number of partitions and filter size that can be specified.
 - `FILTER_SIZE` size of three-layer filter
 - `VIOLATE_PER_10000` violation threshold (per 10,000)
 - `DELETE_MODE` whether to use the delete semantics
@@ -32,7 +32,7 @@ When you run AINDD on the Metanome platform, you need to set:
 When running the incremental version, the following additional parameters need to be configured:
 
 - `SAVE2DISK_BATCH`: The number of columns stored and processed in each batch during incremental updates, which we recommend setting to the number of columns in the dataset if sufficient memory is available.
-- `MICRO_PROBING_THRESHOLD`: The threshold for fine pruning in incremental updates, which we recommend setting it to 1000.
+- `MICRO_PROBING_THRESHOLD`: The threshold for fine pruning in incremental updates, which we recommend setting to 1000.
 - `DATA_INSERTION` whether data insertion occurs
 - `DATA_DELETION` whether data deletion occurs
 
@@ -45,18 +45,18 @@ To correctly run the incremental algorithm, you need to :
 - The updated context information and auxiliary structures are saved in `AINDD_temp2`.
 - If a comparison with the batch approach is required, use the incrementally updated data as input and run AINDD algorithm.
 
-The dataset selection order in the Metanome frontend is the reverse of the actual input order. For example, if the intended input order is the original dataset → insertion data → deletion data, you should select the datasets in the Metanome interface in the following order: deletion data → insertion data → the original dataset.
+In the Metanome version used in our experiments, datasets are passed to the algorithm in reverse selection order. The required input order is original dataset → deletion data → insertion data. Therefore, select the datasets in the frontend in the following order: insertion data → deletion data → original dataset.
 
-To facilitate the evaluation of the IncAINDD algorithm, we provide some example datasets [here](https://github.com/Inc-AINDD/IncAINDD-Exp).
+To facilitate the evaluation of the IncAINDD algorithm, we provide some example datasets [here](https://github.com/Inc-AINDD/IncAINDD-Exp/tree/main/Example_datasets).
 
 You can learn more about usage of Metanome [here](https://hpi.de/naumann/projects/data-profiling-and-analytics/metanome-data-profiling/algorithms.html).
 
 
 
 # Comparative Experiments
-The comparison algorithms used in Batch-Inc_AINDD experiments are [A-DeMarchi](https://github.com/A-IND/AINDD-Expt/tree/main/ComparisonAlgorithms/A-DeMarchi),[A-SPIDER](https://github.com/A-IND/AINDD-Expt/tree/main/ComparisonAlgorithms/A-SPIDER) and [BINDER](https://github.com/A-IND/AINDD-Expt/tree/main/ComparisonAlgorithms/BINDER).
+The comparison algorithms used in Batch-Inc_AINDD experiments are A-DeMarchi, A-SPIDER, BINDER, SPIND and an exact incremental IND discovery method.
 
-We provide the algorithm code and datasets required for the experiments [here](https://github.com/A-IND/AINDD-Expt).
+We provide the algorithm code and datasets required for the experiments [here](https://github.com/Inc-AINDD/IncAINDD-Exp).
 
 
 
