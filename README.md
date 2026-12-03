@@ -59,6 +59,9 @@ The comparison algorithms used in Batch-Inc_AINDD experiments are A-DeMarchi, A-
 We provide the algorithm code and datasets required for the experiments [here](https://github.com/Inc-AINDD/IncAINDD-Exp).
 
 
+# Effectiveness Experiments
+
+Our experiments evaluate the effectiveness of AIND discovery. The corresponding experimental artifacts are available [here](https://github.com/Inc-AINDD/IncAINDD-Exp).
 
 
 # License
